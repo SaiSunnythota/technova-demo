@@ -47,13 +47,13 @@ services:
           name: technova-store
           envVarKey: INTERNAL_API_TOKEN
       - key: MCP_AUTH_MODE
-        value: api_key               # api_key | oauth | both | none (none = local testing only)
+        value: both                  # api_key | oauth | both | none (none = local testing only)
       - key: MCP_API_KEY
         generateValue: true          # copy from Render dashboard into the Salesforce credential
       - key: PUBLIC_MCP_URL
         sync: false                  # e.g. https://technova-mcp.onrender.com
-      # Only needed when MCP_AUTH_MODE is oauth or both:
-      # - key: OAUTH_CLIENT_ID
-      #   sync: false
-      # - key: OAUTH_CLIENT_SECRET
-      #   generateValue: true
+      # OAuth 2.0 client credentials (used by Salesforce Agentforce MCP registration)
+      - key: OAUTH_CLIENT_ID
+        value: technova-agentforce
+      - key: OAUTH_CLIENT_SECRET
+        generateValue: true          # copy from Render dashboard into Salesforce (Client Secret)

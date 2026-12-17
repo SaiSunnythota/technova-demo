@@ -106,7 +106,22 @@ app.get('/tools', (_req, res) => {
 app.get('/', (_req, res) => res.json({ name: SERVER_NAME, version: VERSION, mcp_endpoint: MCP_PATH, health: '/health' }));
 
 // OAuth 2.0 client credentials (only active when MCP_AUTH_MODE is oauth/both)
-app.post('/oauth/token', tokenEndpoint);
+app.post(['/oauth/token', '/token'], tokenEndpoint);
+
+// OAuth discovery metadata (RFC 8414 / RFC 9728) so MCP clients can locate the token endpoint.
+const baseUrl = (req) => (process.env.PUBLIC_MCP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+const authServerMetadata = (req) => ({
+  issuer: baseUrl(req),
+  token_endpoint: `${baseUrl(req)}/oauth/token`,
+  grant_types_supported: ['client_credentials'],
+  token_endpoint_auth_methods_supported: ['client_secret_basic', 'client_secret_post'],
+  response_types_supported: ['token'],
+  scopes_supported: ['mcp:tools'],
+});
+app.get(['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration', '/.well-known/oauth-authorization-server/mcp'], (req, res) => res.json(authServerMetadata(req)));
+app.get(['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'], (req, res) =>
+  res.json({ resource: `${baseUrl(req)}${MCP_PATH}`, authorization_servers: [baseUrl(req)], scopes_supported: ['mcp:tools'], bearer_methods_supported: ['header'] })
+);
 
 // MCP Streamable HTTP endpoint. Stateless: a fresh server+transport per request.
 app.post(MCP_PATH, requireAuth, async (req, res) => {

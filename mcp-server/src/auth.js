@@ -52,7 +52,9 @@ export function validateConfig() {
 }
 
 function unauthorized(res, message) {
-  res.set('WWW-Authenticate', 'Bearer realm="technova-mcp"');
+  const req = res.req;
+  const base = (process.env.PUBLIC_MCP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+  res.set('WWW-Authenticate', `Bearer realm="technova-mcp", resource_metadata="${base}/.well-known/oauth-protected-resource"`);
   return res.status(401).json({ jsonrpc: '2.0', error: { code: -32001, message }, id: null });
 }
 

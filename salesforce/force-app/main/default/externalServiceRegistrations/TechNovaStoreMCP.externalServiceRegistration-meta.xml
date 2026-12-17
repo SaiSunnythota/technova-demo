@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>TechNova Store MCP server: order status, shipment tracking, product stock, order cancellation and support tickets.</description>
+    <label>TechNova Store MCP</label>
+    <namedCredentialReference>TechNova_MCP</namedCredentialReference>
+    <registrationProviderType>ModelContextProtocol</registrationProviderType>
+</ExternalServiceRegistration>

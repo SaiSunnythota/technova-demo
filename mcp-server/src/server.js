@@ -106,7 +106,16 @@ app.get('/tools', (_req, res) => {
 app.get('/', (_req, res) => res.json({ name: SERVER_NAME, version: VERSION, mcp_endpoint: MCP_PATH, health: '/health' }));
 
 // OAuth 2.0 client credentials (only active when MCP_AUTH_MODE is oauth/both)
-app.post(['/oauth/token', '/token'], tokenEndpoint);
+app.post(['/oauth/token', '/token'], (req, res, next) => {
+  const started = Date.now();
+  res.on('finish', () => {
+    const ok = res.statusCode === 200;
+    const entry = { tool: 'oauth_token_request', arguments: { grant_type: req.body?.grant_type || null, scope: req.body?.scope || null, client_auth: (req.get('authorization') || '').toLowerCase().startsWith('basic ') ? 'basic' : (req.body?.client_id ? 'post' : 'none'), user_agent: (req.get('user-agent') || '').slice(0, 60) }, success: ok, duration_ms: Date.now() - started, result_summary: ok ? { token_issued: true } : null, error: ok ? null : { code: `HTTP_${res.statusCode}`, message: 'Token request rejected' } };
+    log(ok ? 'info' : 'warn', 'oauth_token', { status: res.statusCode, ...entry.arguments });
+    backend.log(entry);
+  });
+  tokenEndpoint(req, res, next);
+});
 
 // OAuth discovery metadata (RFC 8414 / RFC 9728) so MCP clients can locate the token endpoint.
 const baseUrl = (req) => (process.env.PUBLIC_MCP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
@@ -134,6 +143,7 @@ app.post(MCP_PATH, requireAuth, async (req, res) => {
   try {
     const method = Array.isArray(req.body) ? req.body.map((m) => m.method).join(',') : req.body?.method;
     log('debug', 'mcp_request', { method });
+    if (method && !String(method).includes('tools/call') && !String(method).startsWith('notifications')) backend.log({ tool: `mcp:${method}`, arguments: { auth: req.authClient, user_agent: (req.get('user-agent') || '').slice(0, 60) }, success: true, duration_ms: 0, result_summary: { method } });
     await server.connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {

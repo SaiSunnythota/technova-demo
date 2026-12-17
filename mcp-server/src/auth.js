@@ -70,7 +70,15 @@ export function requireAuth(req, res, next) {
     req.authClient = 'oauth';
     return next();
   }
-  return unauthorized(res, bearer || apiKey ? 'Invalid credentials' : 'Missing credentials');
+  if (!bearer && !apiKey) return unauthorized(res, 'Missing credentials');
+  // Non-sensitive hints to help diagnose client configuration (never reveals the key).
+  const got = bearer || apiKey;
+  const hints = [];
+  if (/\{!\$?Credential/i.test(got) || got.includes('{!')) hints.push('received an unresolved Salesforce merge field; check the External Credential parameter name');
+  if (/\s/.test(got)) hints.push('key contains whitespace');
+  if (API_KEY && got.length !== API_KEY.length) hints.push('key length differs from the configured MCP_API_KEY');
+  else if (API_KEY) hints.push('key length matches but value differs');
+  return unauthorized(res, `Invalid credentials${hints.length ? ` (hint: ${hints.join('; ')})` : ''}`);
 }
 
 // OAuth 2.0 client-credentials token endpoint (RFC 6749 §4.4).

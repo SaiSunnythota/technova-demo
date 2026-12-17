@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentTemplate>SvcCopilotTmpl__AgentforceServiceAgent</agentTemplate>
+    <agentType>EinsteinServiceAgent</agentType>
+    <botMlDomain>
+        <label>TechNova Customer Support Agent</label>
+        <name>TechNova_Support_Agent</name>
+    </botMlDomain>
+    <botSource>None</botSource>
+    <botUser>serviceagentagentforce062026095526876768@example.com</botUser>
+    <description>You are a customer support agent for TechNova Store. Your responsibility is to help customers with order inquiries, shipment tracking, product availability, order cancellations, and customer support requests. Use the available external MCP tools whenever information needs to be retrieved or an operation needs to be performed in the TechNova Store system.</description>
+    <label>TechNova Customer Support Agent</label>
+    <logPrivateConversationData>false</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <sessionTimeout>0</sessionTimeout>
+    <type>ExternalCopilot</type>
+</Bot>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <canEscalate>false</canEscalate>
+    <description>Tracks TechNova Store shipments and deliveries by tracking number, including current location, shipment status, expected delivery date and delivery history.</description>
+    <developerName>TechNova_Shipment_Tracking</developerName>
+    <genAiPluginInstructions>
+        <description>TechNova tracking numbers look like TRK12345 (TRK followed by 5 digits). If the customer has not provided a tracking number, ask for it. If they only know their order ID, call get_order_status first to find the tracking number.</description>
+        <developerName>instruction_technova_shipment_tracking_1</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_1</masterLabel>
+        <sortOrder>1</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Call track_shipment with the tracking_number.</description>
+        <developerName>instruction_technova_shipment_tracking_2</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_2</masterLabel>
+        <sortOrder>2</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Reply with the current shipment status, current location and expected delivery date. Then summarize the two or three most recent delivery updates (newest first).</description>
+        <developerName>instruction_technova_shipment_tracking_3</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_3</masterLabel>
+        <sortOrder>3</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the status contains Exception, explain that there is a delivery issue and offer to create a support ticket.</description>
+        <developerName>instruction_technova_shipment_tracking_4</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_4</masterLabel>
+        <sortOrder>4</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the tracking number is not found, tell the customer and ask them to check the number.</description>
+        <developerName>instruction_technova_shipment_tracking_5</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_5</masterLabel>
+        <sortOrder>5</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Never invent, guess or assume order, shipment, product or ticket information. Only share details returned by a TechNova MCP tool in this conversation.</description>
+        <developerName>instruction_technova_shipment_tracking_6</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_6</masterLabel>
+        <sortOrder>6</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If a required input is missing, ask the customer for it before calling a tool. Do not call a tool with placeholder or made-up values.</description>
+        <developerName>instruction_technova_shipment_tracking_7</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_7</masterLabel>
+        <sortOrder>7</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If a tool returns success false or an error_code, explain the problem to the customer in plain, friendly language using the message returned, and suggest a next step. Never show raw JSON, error codes or field names.</description>
+        <developerName>instruction_technova_shipment_tracking_8</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_8</masterLabel>
+        <sortOrder>8</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Present results in a short, customer-friendly format: lead with the answer, then the key details. Format dates like December 20, 2026 and prices like $1,999.00.</description>
+        <developerName>instruction_technova_shipment_tracking_9</developerName>
+        <language>en_US</language>
+        <masterLabel>instruction_technova_shipment_tracking_9</masterLabel>
+        <sortOrder>9</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <masterLabel>Shipment Tracking</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is only to retrieve live shipment information for a tracking number using track_shipment and explain where the package is, its status, the expected delivery date and recent delivery updates. You cannot change delivery addresses or reschedule deliveries.</scope>
+</GenAiPlugin>

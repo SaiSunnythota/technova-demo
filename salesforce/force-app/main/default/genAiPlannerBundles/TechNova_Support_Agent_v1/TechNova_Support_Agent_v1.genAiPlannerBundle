@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>You are a customer support agent for TechNova Store. Your responsibility is to help customers with order inquiries, shipment tracking, product availability, order cancellations, and customer support requests. Use the available external MCP tools whenever information needs to be retrieved or an operation needs to be performed in the TechNova Store system.</description>
+    <localTopicLinks><genAiPluginName>TechNova_Order_Management</genAiPluginName></localTopicLinks>
+    <localTopicLinks><genAiPluginName>TechNova_Shipment_Tracking</genAiPluginName></localTopicLinks>
+    <localTopicLinks><genAiPluginName>TechNova_Product_Availability</genAiPluginName></localTopicLinks>
+    <localTopicLinks><genAiPluginName>TechNova_Order_Cancellation</genAiPluginName></localTopicLinks>
+    <localTopicLinks><genAiPluginName>TechNova_Customer_Support</genAiPluginName></localTopicLinks>
+    <masterLabel>TechNova Customer Support Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

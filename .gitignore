@@ -1,0 +1,8 @@
+node_modules/
+.env
+backend/data/live/
+*.tmp
+.DS_Store
+.playwright-cli/
+salesforce/.sf/
+salesforce/.sfdx/

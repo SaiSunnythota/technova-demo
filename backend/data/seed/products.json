@@ -1,0 +1,74 @@
+[
+  {
+    "product_id": "PRD001",
+    "name": "MacBook Pro 14\"",
+    "short_name": "MacBook Pro",
+    "category": "Laptops",
+    "description": "Apple M4 Pro chip, 18GB unified memory, 512GB SSD and a stunning Liquid Retina XDR display. Built for pros who need power on the go.",
+    "price": 1999.0,
+    "currency": "USD",
+    "stock": 12,
+    "image": "img/macbook-pro.svg",
+    "featured": true
+  },
+  {
+    "product_id": "PRD002",
+    "name": "iPhone 16 Pro",
+    "short_name": "iPhone 16 Pro",
+    "category": "Smartphones",
+    "description": "A18 Pro chip, 48MP Fusion camera system, titanium design and Camera Control. 256GB, Desert Titanium.",
+    "price": 1099.0,
+    "currency": "USD",
+    "stock": 25,
+    "image": "img/iphone-16-pro.svg",
+    "featured": true
+  },
+  {
+    "product_id": "PRD003",
+    "name": "Samsung Galaxy S25",
+    "short_name": "Galaxy S25",
+    "category": "Smartphones",
+    "description": "Snapdragon 8 Elite for Galaxy, Galaxy AI features, 50MP triple camera and a 6.2\" Dynamic AMOLED 2X display. 256GB.",
+    "price": 859.99,
+    "currency": "USD",
+    "stock": 4,
+    "image": "img/galaxy-s25.svg",
+    "featured": true
+  },
+  {
+    "product_id": "PRD004",
+    "name": "Sony WH-1000XM5 Headphones",
+    "short_name": "Sony Headphones",
+    "category": "Audio",
+    "description": "Industry-leading noise cancellation, 30-hour battery life, multipoint Bluetooth and crystal-clear hands-free calling.",
+    "price": 399.99,
+    "currency": "USD",
+    "stock": 40,
+    "image": "img/sony-headphones.svg",
+    "featured": false
+  },
+  {
+    "product_id": "PRD005",
+    "name": "Apple Watch Series 10",
+    "short_name": "Apple Watch",
+    "category": "Wearables",
+    "description": "Thinnest Apple Watch ever with the biggest display, sleep apnea notifications, faster charging. 46mm GPS, Jet Black.",
+    "price": 429.0,
+    "currency": "USD",
+    "stock": 0,
+    "image": "img/apple-watch.svg",
+    "featured": false
+  },
+  {
+    "product_id": "PRD006",
+    "name": "iPad Air 11\"",
+    "short_name": "iPad Air",
+    "category": "Tablets",
+    "description": "M3 chip, Apple Intelligence ready, 11-inch Liquid Retina display and support for Apple Pencil Pro. 128GB Wi-Fi.",
+    "price": 599.0,
+    "currency": "USD",
+    "stock": 18,
+    "image": "img/ipad-air.svg",
+    "featured": true
+  }
+]

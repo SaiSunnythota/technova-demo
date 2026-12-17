@@ -1,0 +1,18 @@
+{
+  "name": "technova-backend",
+  "version": "1.0.0",
+  "description": "TechNova Store backend API (owns the shared JSON data) and website host",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset-data": "node -e \"import('./src/store.js').then(s=>s.init({reset:true})).then(d=>console.log('Seed data restored to',d))\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  }
+}

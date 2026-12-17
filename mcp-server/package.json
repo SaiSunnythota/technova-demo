@@ -1,0 +1,21 @@
+{
+  "name": "technova-mcp-server",
+  "version": "1.0.0",
+  "description": "TechNova Store MCP server (Streamable HTTP) exposing order, shipment, stock, cancellation and support tools for Salesforce Agentforce",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/smoke.mjs",
+    "inspector": "npx @modelcontextprotocol/inspector"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.24.6"
+  }
+}

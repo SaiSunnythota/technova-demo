@@ -1,0 +1,38 @@
+[
+  {
+    "ticket_id": "TKT-20261205-A1B2",
+    "customer_name": "Liam Chen",
+    "customer_email": "liam.chen@example.com",
+    "issue_category": "Other",
+    "issue_description": "How do I pair my headphones with two devices at the same time?",
+    "order_id": "TN1003",
+    "status": "Resolved",
+    "priority": "Low",
+    "source": "Website",
+    "created_at": "2026-12-05T18:22:00Z"
+  },
+  {
+    "ticket_id": "TKT-20261126-C3D4",
+    "customer_name": "Emma Johnson",
+    "customer_email": "emma.johnson@example.com",
+    "issue_category": "Refund/Return",
+    "issue_description": "I would like to return one of the two headphones I ordered.",
+    "order_id": "TN1007",
+    "status": "In Progress",
+    "priority": "Medium",
+    "source": "Website",
+    "created_at": "2026-11-26T10:05:00Z"
+  },
+  {
+    "ticket_id": "TKT-20261212-E5F6",
+    "customer_name": "Emma Johnson",
+    "customer_email": "emma.johnson@example.com",
+    "issue_category": "Delivery Issue",
+    "issue_description": "My accessory shipment shows an address verification exception.",
+    "order_id": "TN1002",
+    "status": "Open",
+    "priority": "Medium",
+    "source": "Website",
+    "created_at": "2026-12-12T09:40:00Z"
+  }
+]

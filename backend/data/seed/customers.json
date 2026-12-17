@@ -1,0 +1,7 @@
+[
+  { "customer_id": "CUS001", "name": "John Smith", "email": "john@example.com", "phone": "+1 415 555 0101", "city": "San Francisco, CA", "member_since": "2023-04-12", "tier": "Gold" },
+  { "customer_id": "CUS002", "name": "Emma Johnson", "email": "emma.johnson@example.com", "phone": "+1 212 555 0144", "city": "New York, NY", "member_since": "2022-11-03", "tier": "Platinum" },
+  { "customer_id": "CUS003", "name": "Liam Chen", "email": "liam.chen@example.com", "phone": "+1 206 555 0178", "city": "Seattle, WA", "member_since": "2024-01-20", "tier": "Silver" },
+  { "customer_id": "CUS004", "name": "Sophia Martinez", "email": "sophia.m@example.com", "phone": "+1 512 555 0112", "city": "Austin, TX", "member_since": "2024-06-08", "tier": "Silver" },
+  { "customer_id": "CUS005", "name": "Noah Williams", "email": "noah.w@example.com", "phone": "+1 312 555 0190", "city": "Chicago, IL", "member_since": "2021-09-15", "tier": "Gold" }
+]

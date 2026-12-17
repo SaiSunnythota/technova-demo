@@ -1,5 +1,7 @@
 # TechNova Store: Agentforce + MCP Demo
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SaiSunnythota/technova-demo)
+
 A complete, working demo environment that shows how a **Salesforce Agentforce Service Agent** connects to an external business system through a **Model Context Protocol (MCP) server**.
 
 **TechNova Store** is a fictional e-commerce company. The demo has three independent components:
